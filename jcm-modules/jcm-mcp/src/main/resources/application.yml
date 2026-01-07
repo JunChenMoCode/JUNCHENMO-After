@@ -1,0 +1,40 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: jcm-mcp
+  cloud:
+    service-registry:
+      auto-registration:
+        enabled: false
+    nacos:
+      discovery:
+        enabled: false
+        register-enabled: false
+      config:
+        enabled: false
+
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:sk-uovxekbxvyvmddkormbfavimspfvcwmbhnkopzdkppozdugf}
+  base-url: ${DEEPSEEK_BASE_URL:https://api.siliconflow.cn}
+  model: ${DEEPSEEK_MODEL:deepseek-ai/DeepSeek-V3.2}
+
+mcp:
+  servers:
+    filesystem:
+      command: npx.cmd
+      args:
+        - -y
+        - "@modelcontextprotocol/server-filesystem"
+        - ${MCP_FILESYSTEM_ROOT:D:\}
+    mysql:
+      command: npx.cmd
+      args:
+        - mysql-mcp-server
+      env:
+        MYSQL_HOST: ${MCP_MYSQL_HOST:127.0.0.1}
+        MYSQL_PORT: ${MCP_MYSQL_PORT:3306}
+        MYSQL_USER: ${MCP_MYSQL_USER:root}
+        MYSQL_PASSWORD: ${MCP_MYSQL_PASSWORD:root}
+        MYSQL_DATABASE: ${MCP_MYSQL_DATABASE:junchenmo}

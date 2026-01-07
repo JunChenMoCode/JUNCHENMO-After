@@ -1,0 +1,39 @@
+server:
+  port: 8002
+
+spring:
+  application:
+    name: jcm-monitor
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        # 服务注册地址
+        server-addr: localhost:8148
+        username: nacos
+        password: nacos
+        namespace: public
+        group: DEFAULT_GROUP
+      config:
+        # 配置中心地址
+        server-addr: localhost:8148
+        username: nacos
+        password: nacos
+        namespace: public
+        group: DEFAULT_GROUP
+        # 配置文件格式
+        file-extension: yml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+
+# 日志
+logging:
+  file: /application/applogs/admin.log

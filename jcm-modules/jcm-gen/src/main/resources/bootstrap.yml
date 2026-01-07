@@ -1,0 +1,54 @@
+# Tomcat
+server:
+  port: 9202
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+jcm:
+  ai:
+    api-key: sk-a63b307c5b154bdf9293b4ae73b7f276
+    model: qwen-max-latest
+  swagger:
+    title: jcm-gen
+    description: 系统模块
+    basePackage: com.jcm.gen
+    enable: true
+    version: 1.0.0
+    contact:
+      name: junchenmo
+  gen:
+    author: lvshihao
+    packageName: com.jcm.job
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: jcm-gen
+  profiles:
+    # 环境配置
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        # 服务注册地址
+        server-addr: localhost:8148
+        username: nacos
+        password: nacos
+        namespace: public
+        group: DEFAULT_GROUP
+      config:
+        # 配置中心地址
+        server-addr: localhost:8148
+        username: nacos
+        password: nacos
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - ${spring.application.name}-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}

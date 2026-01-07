@@ -1,0 +1,26 @@
+version: '3'
+services:
+  nacos:
+    image: nacos/nacos-server:v2.2.0
+    container_name: nacos-standalone
+    environment:
+      - MODE=standalone
+      - SPRING_DATASOURCE_PLATFORM=mysql
+      - DB_NUM=1
+      - DB_URL_0=jdbc:mysql://host.docker.internal:3306/junchenmo_config?characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true&useUnicode=true&useSSL=false&serverTimezone=UTC
+      - DB_USER_0=root
+      - DB_PASSWORD_0=root
+      - NACOS_AUTH_ENABLE=true
+    ports:
+      - "8148:8848"
+      - "9148:9848"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always
+
+  redis:
+    image: redis
+    container_name: redis
+    ports:
+      - "6379:6379"
+    restart: always

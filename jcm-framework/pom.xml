@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.junchenmo</groupId>
+        <artifactId>Jcm</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jcm-framework</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <description>项目组件包</description>
+    <url>https://github.com/202252197</url>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <hutool.version>5.8.35</hutool.version>
+        <jackson.version>2.13.5</jackson.version>
+    </properties>
+
+    <modules>
+        <module>jcm-spring-boot-starter-core</module>
+        <module>jcm-spring-boot-starter-log</module>
+        <module>jcm-spring-boot-starter-redis</module>
+        <module>jcm-spring-boot-starter-mybatis</module>
+        <module>jcm-spring-boot-starter-swagger</module>
+        <module>jcm-spring-boot-starter-security</module>
+        <module>jcm-spring-boot-starter-websocket</module>
+    </modules>
+</project>

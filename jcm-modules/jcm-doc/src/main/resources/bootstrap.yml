@@ -1,0 +1,33 @@
+server:
+  port: 9209
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: jcm-doc
+  profiles:
+    # 环境配置
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        # 服务注册地址
+        server-addr: localhost:8148
+        username: nacos
+        password: nacos
+        namespace: public
+        group: DEFAULT_GROUP
+knife4j:
+  enableAggregation: true
+  nacos:
+    enable: true
+    serviceUrl: http://localhost:8148/nacos/
+    routes:
+      - name: 认证模块
+        service-name: jcm-auth
+        location: /v2/api-docs?group=default
+        service-path: /
+      - name: 用户模块
+        service-name: jcm-system
+        location: /v2/api-docs?group=default
+        service-path: /

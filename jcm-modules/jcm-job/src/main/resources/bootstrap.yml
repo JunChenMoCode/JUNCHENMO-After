@@ -1,0 +1,50 @@
+# Tomcat
+server:
+  port: 9203
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+jcm:
+  swagger:
+    title: jcm-job
+    description: 定时任务模块
+    basePackage: com.jcm.job
+    enable: true
+    version: 1.0.0
+    contact:
+      name: junchenmo
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: jcm-job
+  profiles:
+    # 环境配置
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        # 服务注册地址
+        server-addr: localhost:8148
+        username: nacos
+        password: nacos
+        namespace: public
+        group: DEFAULT_GROUP
+      config:
+        # 配置中心地址
+        server-addr: localhost:8148
+        username: nacos
+        password: nacos
+        namespace: public
+        group: DEFAULT_GROUP
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - ${spring.application.name}-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}

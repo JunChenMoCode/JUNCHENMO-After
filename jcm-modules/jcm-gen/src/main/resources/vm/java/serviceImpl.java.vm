@@ -1,0 +1,146 @@
+package ${packageName}.service.impl;
+
+import java.util.List;
+import java.util.Arrays;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import cn.hutool.core.util.StrUtil;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+import ${packageName}.mapper.${ClassName}Mapper;
+import ${packageName}.domain.${ClassName};
+import ${packageName}.service.I${ClassName}Service;
+
+/**
+ * ${businessName}Service业务层处理
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+@Service
+@AllArgsConstructor
+public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service {
+
+    private final ${ClassName}Mapper ${className}Mapper;
+
+    /**
+     * 查询${functionName}
+     *
+     * @param ${pkColumn.javaField} ${functionName}主键
+     * @return ${functionName}
+     */
+    @Override
+    public ${ClassName} select${ClassName}By${pkColumn.capJavaField}(${pkColumn.javaType} ${pkColumn.javaField}) {
+        return ${className}Mapper.selectById(${pkColumn.javaField});
+    }
+
+    /**
+     * 查询${functionName}列表
+     *
+     * @param ${className} ${functionName}
+     * @return ${functionName}
+     */
+    @Override
+    public List<${ClassName}> select${ClassName}List(${ClassName} ${className}) {
+        LambdaQueryWrapper<${ClassName}> queryWrapper = new LambdaQueryWrapper<>();
+            queryWrapper.select(#foreach($column in $columns)#set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})#if($foreach.count != $columns.size())${ClassName}::get${AttrName},#else ${ClassName}::
+            get${AttrName}#end #end);
+        #foreach($column in $columns)
+            #set($queryType=$column.queryType)
+            #set($javaField=$column.javaField)
+            #set($javaType=$column.javaType)
+            #set($columnName=$column.columnName)
+            #set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
+            #if($column.query)
+                #if($column.queryType == "EQ")
+                queryWrapper.eq(#if($javaType == 'String' ) StrUtil.isNotEmpty(${className}.get${AttrName}()) #else
+                    StrUtil.isNotNull(${className}.get${AttrName}())#end, ${ClassName}::
+                    get${AttrName}, ${className}.get${AttrName}());
+                #end
+                #if($column.queryType == "NE")
+                queryWrapper.ne(#if($javaType == 'String' ) StrUtil.isNotEmpty(${className}.get${AttrName}()) #else
+                    StrUtil.isNotNull(${className}.get${AttrName}())#end, ${ClassName}::
+                    get${AttrName}, ${className}.get${AttrName}());
+                #end
+                #if($column.queryType == "GT")
+                queryWrapper.gt(#if($javaType == 'String' ) StrUtil.isNotEmpty(${className}.get${AttrName}()) #else
+                    StrUtil.isNotNull(${className}.get${AttrName}())#end, ${ClassName}::
+                    get${AttrName}, ${className}.get${AttrName}());
+                #end
+                #if($column.queryType == "GTE")
+                queryWrapper.ge(#if($javaType == 'String' ) StrUtil.isNotEmpty(${className}.get${AttrName}()) #else
+                    StrUtil.isNotNull(${className}.get${AttrName}())#end, ${ClassName}::
+                    get${AttrName}, ${className}.get${AttrName}());
+                #end
+                #if($column.queryType == "LT")
+                queryWrapper.lt(#if($javaType == 'String' ) StrUtil.isNotEmpty(${className}.get${AttrName}()) #else
+                    StrUtil.isNotNull(${className}.get${AttrName}())#end, ${ClassName}::
+                    get${AttrName}, ${className}.get${AttrName}());
+                #end
+                #if($column.queryType == "LTE")
+                queryWrapper.le(#if($javaType == 'String' ) StrUtil.isNotEmpty(${className}.get${AttrName}()) #else
+                    StrUtil.isNotNull(${className}.get${AttrName}())#end, ${ClassName}::
+                    get${AttrName}, ${className}.get${AttrName}());
+                #end
+                #if($column.queryType == "LIKE")
+                queryWrapper.like(#if($javaType ==
+                    'String' ) StrUtil.isNotEmpty(${className}.get${AttrName}()) #else
+                    StrUtil.isNotNull(${className}.get${AttrName}())#end, ${ClassName}::
+                    get${AttrName}, ${className}.get${AttrName}());
+                #end
+                #if($column.queryType == "BETWEEN")
+                    queryWrapper.between(StrUtil.isNotNull(${className}.getParams()) && StrUtil.isNotNull(${className}.getParams().get("begin${AttrName}"))&&,
+                    StrUtil.isNotNull(${className}.getParams().get("end${AttrName}")), ${ClassName}::
+                    get${AttrName}, ${className}.getParams().get("begin${AttrName}"),${className}.
+                    getParams().get("end${AttrName}"));
+                #end
+            #end
+        #end
+        return ${className}Mapper.selectList(queryWrapper);
+    }
+
+    /**
+     * 新增${functionName}
+     *
+     * @param ${className} ${functionName}
+     * @return 结果
+     */
+    @Override
+    public int insert${ClassName}(${ClassName} ${className}) {
+        return ${className}Mapper.insert(${className});
+    }
+
+    /**
+     * 修改${functionName}
+     *
+     * @param ${className} ${functionName}
+     * @return 结果
+     */
+    @Override
+    public int update${ClassName}(${ClassName} ${className}) {
+        return ${className}Mapper.updateById(${className});
+    }
+
+    /**
+     * 批量删除${functionName}
+     *
+     * @param ${pkColumn.javaField}s 需要删除的${functionName}主键
+     * @return 结果
+     */
+    @Override
+    public int delete${ClassName}By${pkColumn.capJavaField}s(${pkColumn.javaType}[] ${pkColumn.javaField}s) {
+        return ${className}Mapper.deleteBatchIds(Arrays.asList(${pkColumn.javaField}s));
+    }
+
+    /**
+     * 删除${functionName}信息
+     *
+     * @param ${pkColumn.javaField} ${functionName}主键
+     * @return 结果
+     */
+    @Override
+    public int delete${ClassName}By${pkColumn.capJavaField}(${pkColumn.javaType} ${pkColumn.javaField}) {
+        return ${className}Mapper.deleteById(${pkColumn.javaField});
+    }
+}
